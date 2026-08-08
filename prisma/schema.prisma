@@ -1,0 +1,78 @@
+// Prisma Schema for WatchTogether Phase 2 Database
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum RoomStatus {
+  WAITING
+  ACTIVE
+  ENDED
+  EXPIRED
+}
+
+model User {
+  id           String            @id @default(uuid())
+  name         String
+  email        String            @unique
+  passwordHash String
+  avatar       String?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  
+  hostedRooms  Room[]            @relation("HostRelation")
+  participants RoomParticipant[]
+  sessions     Session[]
+
+  @@map("users")
+}
+
+model Room {
+  id        String            @id @default(uuid())
+  roomCode  String            @unique
+  name      String
+  hostId    String
+  status    RoomStatus        @default(WAITING)
+  createdAt DateTime          @default(now())
+  expiresAt DateTime?
+
+  host         User              @relation("HostRelation", fields: [hostId], references: [id], onDelete: Cascade)
+  participants RoomParticipant[]
+
+  @@index([roomCode])
+  @@index([hostId])
+  @@map("rooms")
+}
+
+model RoomParticipant {
+  id       String    @id @default(uuid())
+  roomId   String
+  userId   String
+  joinedAt DateTime  @default(now())
+  leftAt   DateTime?
+
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, userId])
+  @@index([roomId])
+  @@index([userId])
+  @@map("room_participants")
+}
+
+model Session {
+  id               String   @id @default(uuid())
+  userId           String
+  refreshTokenHash String
+  createdAt        DateTime @default(now())
+  expiresAt        DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}

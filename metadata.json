@@ -1,0 +1,6 @@
+{
+  "name": "WatchTogether",
+  "description": "Native Android app built with Jetpack Compose for private room co-watching, video and audio calls, and screen sharing readiness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

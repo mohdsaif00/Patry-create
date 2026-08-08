@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">WatchTogether</string>
+    <string name="welcome_title">Watch Together Anywhere</string>
+    <string name="welcome_subtitle">Stream screen, watch videos, and video call with your friends in real-time private rooms.</string>
+</resources>
